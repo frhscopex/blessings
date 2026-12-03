@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Blogs() {
     return (
         <main className="min-h-screen bg-secondary flex items-center justify-center px-4 pt-20 md:pt-0">
@@ -10,12 +12,12 @@ export default function Blogs() {
                     We're preparing some delicious stories, recipes, and updates for you. Stay tuned for a taste of what's happening at Blessings Food Café!
                 </p>
                 <div className="flex justify-center gap-4">
-                    <a
+                    <Link
                         href="/"
                         className="bg-primary text-secondary px-6 md:px-8 py-3 md:py-4 rounded-full font-bold text-base md:text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 active:scale-95"
                     >
                         Back to Home
-                    </a>
+                    </Link>
                 </div>
             </div>
         </main>

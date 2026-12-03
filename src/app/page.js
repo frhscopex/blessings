@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 // Section colors mapping for dynamic theme
 const SECTION_COLORS = {
@@ -158,7 +161,10 @@ export default function Home() {
 
       {/* ========== HERO SECTION ========== */}
       <section id="home" data-section="home" className="relative h-[100vh] flex items-center justify-center bg-accent overflow-hidden">
-        <div className="absolute inset-0 opacity-40 bg-[url('/cafe.jpg')] bg-cover bg-center" />
+        <div
+          className="absolute inset-0 opacity-40 bg-cover bg-center"
+          style={{ backgroundImage: `url('${BASE_PATH}/cafe.jpg')` }}
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-accent/20 to-accent" />
 
         <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
@@ -173,12 +179,12 @@ export default function Home() {
             Delicious snacks, warm coffee, and a cozy atmosphere in Asansol.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <a
+            <Link
               href="/menu"
               className="bg-primary text-secondary px-12 py-5 rounded-full font-bold text-lg hover:bg-primary/90 transition-all shadow-2xl shadow-primary/30 active:scale-95"
             >
               Explore Menu
-            </a>
+            </Link>
             <a
               href="https://wa.me/919475875536"
               className="border-2 border-secondary/30 text-secondary px-12 py-5 rounded-full font-bold text-lg hover:bg-secondary hover:text-accent transition-all active:scale-95"
@@ -207,13 +213,13 @@ export default function Home() {
       <section data-section="chefs-picks" className="relative py-16 md:py-24 px-4 overflow-hidden" style={{ backgroundColor: '#F5F1E8' }}>
         {/* Decorative Elements - Desktop only */}
         <div className="hidden md:block absolute top-20 left-0 w-48 h-48 opacity-60 -translate-x-1/4">
-          <img src="/images/leaves.png" alt="" className="w-full h-full object-contain" />
+          <img src={`${BASE_PATH}/images/leaves.png`} alt="" className="w-full h-full object-contain" />
         </div>
         <div className="hidden md:block absolute top-1/4 right-0 w-32 h-32 opacity-50 translate-x-1/4">
-          <img src="/images/orange-slice.png" alt="" className="w-full h-full object-contain" />
+          <img src={`${BASE_PATH}/images/orange-slice.png`} alt="" className="w-full h-full object-contain" />
         </div>
         <div className="hidden md:block absolute bottom-40 right-0 w-56 h-56 opacity-50 translate-x-1/3">
-          <img src="/images/orange-slice.png" alt="" className="w-full h-full object-contain" />
+          <img src={`${BASE_PATH}/images/orange-slice.png`} alt="" className="w-full h-full object-contain" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -235,7 +241,7 @@ export default function Home() {
             <div className="relative flex justify-center">
               <div className="absolute inset-0 bg-primary/40 rounded-full blur-[50px] md:blur-[80px] scale-90 opacity-40"></div>
               <img
-                src="/images/cold-coffee-transparent.png"
+                src={`${BASE_PATH}/images/cold-coffee-transparent.png`}
                 alt="Classic Cold Coffee"
                 className="relative w-full max-w-[160px] sm:max-w-[200px] md:max-w-xs lg:max-w-md h-auto object-contain hover:scale-105 transition-transform duration-500"
               />
@@ -268,7 +274,7 @@ export default function Home() {
               <div className="relative flex justify-center order-1 lg:order-2">
                 <div className="absolute inset-0 bg-primary/40 rounded-full blur-[50px] md:blur-[80px] scale-90 opacity-40"></div>
                 <img
-                  src="/images/paneer-sandwich-transparent.png"
+                  src={`${BASE_PATH}/images/paneer-sandwich-transparent.png`}
                   alt="Paneer Tikka Sandwich"
                   className="relative w-full max-w-[140px] sm:max-w-[180px] md:max-w-[280px] lg:max-w-md h-auto object-contain hover:scale-105 transition-transform duration-500"
                 />
@@ -298,7 +304,7 @@ export default function Home() {
               <div className="relative flex justify-center">
                 <div className="absolute inset-0 bg-primary/40 rounded-full blur-[50px] md:blur-[80px] scale-90 opacity-40"></div>
                 <img
-                  src="/images/veg-burger-transparent.png"
+                  src={`${BASE_PATH}/images/veg-burger-transparent.png`}
                   alt="Crispy Veg Burger"
                   className="relative w-full max-w-[140px] sm:max-w-[180px] md:max-w-[280px] lg:max-w-md h-auto object-contain hover:scale-105 transition-transform duration-500"
                 />
@@ -326,9 +332,9 @@ export default function Home() {
 
           {/* CTA to View Full Menu */}
           <div className="text-center mt-12 md:mt-20">
-            <a href="/menu" className="inline-block bg-primary text-secondary px-8 md:px-10 py-3 md:py-4 rounded-full font-bold text-base md:text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 active:scale-95">
+            <Link href="/menu" className="inline-block bg-primary text-secondary px-8 md:px-10 py-3 md:py-4 rounded-full font-bold text-base md:text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 active:scale-95">
               View Full Menu
-            </a>
+            </Link>
           </div>
 
         </div>
@@ -366,7 +372,7 @@ export default function Home() {
           </div>
           <div className="h-[300px] md:h-[450px] lg:h-[550px] rounded-2xl md:rounded-[3rem] overflow-hidden shadow-2xl order-first md:order-last">
             <img
-              src="/images/cafe-interior.png"
+              src={`${BASE_PATH}/images/cafe-interior.png`}
               alt="Blessings Food Café Interior"
               className="w-full h-full object-cover"
             />
@@ -428,11 +434,11 @@ export default function Home() {
             <div className="text-center md:text-left">
               <h4 className="text-primary font-bold uppercase tracking-[0.2em] text-xs mb-3 md:mb-5">Quick Links</h4>
               <div className="flex flex-col space-y-2 md:space-y-3">
-                <a href="/" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Home</a>
-                <a href="/menu" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Our Menu</a>
-                <a href="/blogs" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Blogs</a>
-                <a href="/about" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">About Us</a>
-                <a href="/contact" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Visit Us</a>
+                <Link href="/" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Home</Link>
+                <Link href="/menu" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Our Menu</Link>
+                <Link href="/blogs" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Blogs</Link>
+                <Link href="/#about" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">About Us</Link>
+                <Link href="/contact" className="text-secondary/60 hover:text-primary transition-colors text-xs md:text-sm">Visit Us</Link>
               </div>
             </div>
 

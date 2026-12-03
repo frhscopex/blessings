@@ -2,6 +2,8 @@
 
 import { useState, useMemo } from "react";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const MENU_DATA = [
     {
         category: "Beverages",
@@ -102,7 +104,7 @@ export default function Menu() {
                                 <div className="absolute inset-0 bg-primary/10 rounded-full scale-110 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                                 <div className="relative w-full h-full rounded-2xl md:rounded-[2rem] overflow-hidden bg-secondary border border-accent/5 group-hover:rotate-6 transition-transform duration-500">
                                     <img
-                                        src={item.img}
+                                        src={`${BASE_PATH}${item.img}`}
                                         alt={item.name}
                                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                     />
